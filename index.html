@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ד&quot;ר הדר דותן</title>
+<meta name="description" content="ד&quot;ר הדר דותן – פילוסופיה, חינוך, טכנולוגיה ומה שביניהם. הרצאות וסדנאות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a speaker's poster that sells talks, vivid and warm
+   IDEA "ומה שביניהם": three glowing fields on a night-indigo stage, the speaker standing where they meet
+   PICTURE large Venn of philosophy / education / technology with Hadar's portrait in the overlap
+   COLOUR indigo stage, coral / sun / aqua fields, indigo workshop band, white for reading
+   TYPE Rubik display + Heebo text
+   LAYOUT laptop: text right, Venn left on the indigo stage; phone: name, Venn, buttons */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1240);--ink:light-dark(#151a4f,#eef0ff);--soft:light-dark(#4b5080,#c3c7ee);
+--stage:#161b52;--stage2:#0f1342;--sun:#ffd23f;--phil:#ff6a4d;--edu:#ffc93c;--tech:#35c6d6;--wa:#1faa59;
+--card:light-dark(#ffffff,#171c55);--line:light-dark(#e3e5f6,#2b3075);--tint:light-dark(#f3f4fd,#121649)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Heebo,Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Rubik,Heebo,sans-serif;font-weight:700;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,4.6vw,52px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:#fff;color:#151a4f;padding:10px 16px;border-radius:8px;z-index:30;font-weight:700}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid #35c6d6;outline-offset:3px;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 24px;border-radius:999px;font:700 17px Heebo,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.sun{background:#fff;color:#151a4f}
+.btn.line{border-color:currentColor;background:transparent}
+.btn.ink{background:#151a4f;color:#fff}
+.btn.wa{background:var(--wa);color:#fff}
+.btn svg{width:22px;height:22px;flex:none}
+header{position:sticky;top:0;z-index:20;background:var(--stage2);color:#fff}
+.nav{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:1340px;margin-inline:auto}
+.logo{font:700 23px Rubik,sans-serif;text-decoration:none;margin-inline-end:auto}
+.logo{display:flex;flex-direction:column;line-height:1.1}
+.logo .dom{font:500 14px Heebo,sans-serif;letter-spacing:.04em;color:#a9b4ff;text-align:right}
+.nav ul{display:flex;flex-wrap:wrap;gap:2px 20px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-weight:500;padding:8px 2px;display:inline-block;border-bottom:2px solid transparent}
+.nav ul a:hover{border-color:#35c6d6}
+.nav .btn{min-height:42px;padding:6px 18px;font-size:16px}
+.stage{background:radial-gradient(circle at 25% 40%,#2a3190 0,transparent 55%),var(--stage);color:#fff;position:relative;overflow:hidden}
+.stage::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1.2px,transparent 1.3px);background-size:22px 22px;pointer-events:none}
+.hero{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(42px,5.4vw,74px);line-height:1.05}
+.tag{font:700 clamp(23px,2.8vw,32px)/1.25 Rubik,sans-serif;color:#a9b4ff;margin-top:16px}
+.lead{margin-top:20px;max-width:32em;color:#d7dbff;font-size:18px}
+.calls{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.venn{width:100%;height:auto;max-height:640px;overflow:visible}
+.venn .c{mix-blend-mode:screen;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.venn a{cursor:pointer;outline:none}
+.venn a:hover .c,.venn a:focus-visible .c{filter:brightness(1.12)}
+.venn a:focus-visible .lbl{text-decoration:underline}
+.venn .lbl{font-family:Rubik,sans-serif;font-weight:700;fill:#151a4f;font-size:34px;text-anchor:middle;pointer-events:none}
+.venn .ring{fill:none;stroke:#fff;stroke-width:7}
+.pre .c1{transform:translate(0,-50px)}.pre .c2{transform:translate(-50px,35px)}.pre .c3{transform:translate(50px,35px)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px 32px;margin-bottom:34px}
+.sec-head p{color:var(--soft);max-width:38em;margin-top:10px;font-size:18px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:500 16px Heebo,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
+.t-פילוסופיה{--tc:var(--phil)}.t-חינוך{--tc:var(--edu)}.t-טכנולוגיה{--tc:var(--tech)}
+.dot{background:var(--tc,#999)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
+.card{background:var(--card);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 14px 34px -22px rgba(21,26,79,.45);border:1px solid var(--line)}
+.media{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,var(--tc,#5a64d8),#151a4f);overflow:hidden}
+.media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .media img{transform:scale(1.05)}
+.badge{position:absolute;top:12px;inset-inline-start:12px;background:#fff;color:#151a4f;border-radius:999px;padding:4px 12px 4px 14px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:7px}
+.badge.time{inset-inline-start:auto;inset-inline-end:12px;background:#151a4f;color:#fff}
+.body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body p{color:var(--soft);font-size:16px}
+.body .btn{margin-top:auto;align-self:flex-start;min-height:44px;padding:6px 20px;font-size:16px}
+.card .body .btn{background:var(--ink);color:var(--bg)}
+.lec{background:var(--tint)}
+.ws{background:var(--stage);color:#fff}
+.ws h2{color:#fff}
+.ws .sec-head p{color:#d7dbff}
+.ws .chip{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+.ws .chip[aria-pressed=true]{background:#fff;color:#151a4f;border-color:#fff}
+.ws .card{background:#fff;color:#151a4f;border-color:transparent}
+.ws .card .body p{color:#4b5080}
+.ws .card .body .btn{background:#151a4f;color:#fff}
+.note{margin-top:22px;font-weight:700;display:flex;align-items:center;gap:10px}
+.res .card .body .btn{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.kind{font-size:14px;font-weight:700;color:var(--soft)}
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.portrait{border-radius:28px;overflow:hidden;background:var(--tint);position:relative}
+.portrait img{width:100%;aspect-ratio:1;object-fit:cover}
+.credit{font-size:14px;color:var(--soft);margin-top:10px}
+.about .txt p{font-size:18px}
+.about .txt p+p{margin-top:16px}
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.area{border-radius:18px;padding:18px;background:color-mix(in srgb,var(--tc) 22%,var(--bg))}
+.area h3{display:flex;align-items:center;gap:8px}
+.area p{font-size:15px;margin-top:6px}
+.contact{color:#fff}
+.contact .sec-head p{color:#d7dbff}
+.cgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start;position:relative;z-index:1}
+.ways{display:grid;gap:12px}
+.way{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:16px 18px;text-decoration:none}
+.way:hover{background:rgba(255,255,255,.14)}
+.way .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none}
+.way .ic svg{width:26px;height:26px}
+.way b{display:block;font-size:15px;color:#c9cdf5;font-weight:500}
+.way span.v{font:700 22px Rubik,sans-serif;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+form.cf{background:#fff;color:#151a4f;border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+form.cf h3{font-size:26px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fld label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.fld input,.fld select,.fld textarea{width:100%;font:16px Heebo,sans-serif;padding:12px 14px;border:2px solid #cfd3ee;border-radius:12px;background:#fff;color:#151a4f;min-height:48px}
+.fld textarea{min-height:110px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:#2234c9;outline:3px solid #35c6d6;outline-offset:1px}
+.hp{position:absolute;inset-inline-start:-9999px}
+.sends{display:flex;flex-wrap:wrap;gap:10px}
+.status{min-height:24px;font-weight:500}
+.status.ok{color:#137a3f}.status.err{color:#b3261e}
+.privacy{font-size:14px;color:#4b5080}
+footer{background:var(--stage2);color:#c9cdf5;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer a{color:#fff}
+details.doc{margin-top:16px;border-top:1px solid rgba(255,255,255,.15);padding-top:6px}
+details.doc summary{cursor:pointer;font-weight:700;color:#fff;min-height:44px;display:flex;align-items:center}
+details.doc div{max-width:56em;font-size:15px}
+details.doc div p{margin-top:8px}
+.fab{position:fixed;bottom:18px;left:18px;z-index:25;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
+.fab svg{width:32px;height:32px}
+.back{margin-bottom:26px}
+@media(max-width:900px){.hero,.cgrid,.about{grid-template-columns:minmax(0,1fr)}.hero .pic{max-width:520px;margin-inline:auto;width:100%}.portrait{max-width:380px}}
+@media(max-width:600px){.nav ul{order:3;width:100%;gap:0 14px}.nav ul a{font-size:15px}.areas,.row2{grid-template-columns:minmax(0,1fr)}body{font-size:16px}.lead,.sec-head p,.about .txt p{font-size:17px}.fab{width:54px;height:54px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.venn .c,.media img,.btn{transition:none}.pre .c1,.pre .c2,.pre .c3{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 5h18v14H3z"/><path fill="none" stroke="currentColor" stroke-width="2" d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+</svg>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header>
+  <nav class="nav" aria-label="ניווט ראשי">
+    <a class="logo" href="#top"><span class="ln">ד&quot;ר הדר דותן</span><span class="dom" lang="en" dir="ltr">hadardot.com</span></a>
+    <ul>
+      <li><a href="#about">מי אני</a></li>
+      <li><a href="#lectures">הרצאות</a></li>
+      <li><a href="#workshops">סדנאות</a></li>
+      <li><a href="#content">קישורים וחומרים</a></li>
+    </ul>
+    <a class="btn sun" href="#contact">צור קשר להזמנה</a>
+  </nav>
+</header>
+
+<main id="main">
+<div id="home-view">
+  <section class="band stage" id="top" aria-labelledby="h-name">
+    <div class="wrap hero">
+      <div>
+        <h1 id="h-name">ד&quot;ר הדר דותן</h1>
+        <p class="tag">פילוסופיה, חינוך, טכנולוגיה ומה שביניהם</p>
+        <p class="lead">אני מציע מגוון הרצאות וסדנאות בתחומי הפילוסופיה, החינוך והטכנולוגיה המותאמות לצרכים ולקהלי יעד שונים.</p>
+        <div class="calls">
+          <a class="btn sun" href="#lectures">לצפייה בהרצאות</a>
+          <a class="btn line" href="#workshops">לצפייה בסדנאות</a>
+        </div>
+      </div>
+      <div class="pic">
+        <svg class="venn pre" id="venn" viewBox="0 0 600 590" role="group" aria-label="תחומי ההתמחות: פילוסופיה, חינוך וטכנולוגיה. בחירה בתחום מציגה את ההרצאות שלו">
+          <defs><clipPath id="cp"><circle cx="300" cy="318" r="96"/></clipPath></defs>
+          <a href="#lectures" data-topic="פילוסופיה" aria-label="הרצאות בפילוסופיה"><circle class="c c1" cx="300" cy="205" r="190" fill="var(--phil)"/><text class="lbl" x="300" y="96">פילוסופיה</text></a>
+          <a href="#lectures" data-topic="חינוך" aria-label="הרצאות בחינוך"><circle class="c c2" cx="195" cy="385" r="190" fill="var(--edu)"/><text class="lbl" x="135" y="478">חינוך</text></a>
+          <a href="#lectures" data-topic="טכנולוגיה" aria-label="הרצאות בטכנולוגיה"><circle class="c c3" cx="405" cy="385" r="190" fill="var(--tech)"/><text class="lbl" x="465" y="478">טכנולוגיה</text></a>
+          <image href="photo.jpg" x="204" y="222" width="192" height="192" clip-path="url(#cp)" preserveAspectRatio="xMidYMid slice"><title>ד&quot;ר הדר דותן</title></image>
+          <circle class="ring" cx="300" cy="318" r="96"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="about" aria-labelledby="h-about">
+    <div class="wrap about">
+      <div>
+        <div class="portrait"><img src="photo.jpg" alt="ד&quot;ר הדר דותן" width="480" height="480"></div>
+        <p class="credit">צילום: רונן קרם</p>
+      </div>
+      <div class="txt">
+        <h2 id="h-about" style="margin-bottom:20px">מי אני</h2>
+        <p>שלום, אני ד&quot;ר הדר דותן, חוקר ומרצה בתחומי הפילוסופיה, החינוך והטכנולוגיה. בעבודתי אני מתמקד בחקר הקשרים והיחסים בין תחומים אלו, ובפרט באופן שבו טכנולוגיה משפיעה על תהליכי למידה וחינוך. אני מאמין שידע הוא משאב שיש לחלוק ולהנגיש, ולכן אני מקדיש חלק ניכר מזמני להרצאות וסדנאות בפני קהלים מגוונים.</p>
+        <p>דרך האתר תוכלו למצוא מידע על ההרצאות והסדנאות שאני מציע, ליצור קשר להזמנת הרצאות וסדנאות, ולגשת למגוון חומרים וקישורים רלוונטיים.</p>
+        <h3 style="margin-top:30px;font-size:24px">תחומי התמחות</h3>
+        <div class="areas" style="margin-top:14px">
+          <div class="area t-פילוסופיה"><h3><span class="dot" aria-hidden="true"></span>פילוסופיה</h3><p>פילוסופיה של החינוך, פילוסופיה של הטכנולוגיה ופילוסופיה של המוסר.</p></div>
+          <div class="area t-חינוך"><h3><span class="dot" aria-hidden="true"></span>חינוך</h3><p>תיאוריות למידה, חדשנות פדגוגית, חינוך ביקורתי ופילוסופיה של החינוך.</p></div>
+          <div class="area t-טכנולוגיה"><h3><span class="dot" aria-hidden="true"></span>טכנולוגיה</h3><p>אתיקה של טכנולוגיה, בינה מלאכותית בחינוך, והשפעות חברתיות של טכנולוגיות חדשות.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band lec" id="lectures" aria-labelledby="h-lec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 id="h-lec">הרצאות</h2>
+          <p>להלן רשימת ההרצאות שאני מציע. ניתן לפנות אליי ישירות להתאמת הרצאה לצרכים הספציפיים שלכם.</p>
+        </div>
+        <div class="filters" role="group" aria-label="סינון הרצאות לפי תחום" id="lec-f"></div>
+      </div>
+      <div class="grid" id="lec-g"></div>
+    </div>
+  </section>
+
+  <section class="band ws" id="workshops" aria-labelledby="h-ws">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 id="h-ws">סדנאות</h2>
+          <p>להלן רשימת הסדנאות שאני מציע. ניתן לפנות אליי ישירות להתאמת סדנה לצרכים הספציפיים שלכם.</p>
+        </div>
+        <div class="filters" role="group" aria-label="סינון סדנאות לפי תחום" id="ws-f"></div>
+      </div>
+      <div class="grid" id="ws-g"></div>
+      <p class="note">כל הסדנאות ניתנות להתאמה למפגשים פרונטליים או למפגשי זום</p>
+    </div>
+  </section>
+
+  <section class="band res" id="content" aria-labelledby="h-res">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 id="h-res">קישורים וחומרים</h2>
+          <p>אוסף של קישורים, מאמרים, ספרים וחומרים נוספים שעשויים לעניין אתכם.</p>
+        </div>
+        <div class="filters" role="group" aria-label="סינון לפי סוג" id="res-f"></div>
+      </div>
+      <div class="grid" id="res-g"></div>
+    </div>
+  </section>
+
+
+  <section class="band stage contact" id="contact" aria-labelledby="h-contact">
+    <div class="wrap" style="position:relative;z-index:1">
+      <div class="sec-head">
+        <div>
+          <h2 id="h-contact">צור קשר</h2>
+          <p>אשמח לשמוע מכם. ניתן ליצור קשר בדרכים הבאות:</p>
+        </div>
+      </div>
+    </div>
+    <div class="wrap cgrid">
+      <div class="ways" id="ways"></div>
+      <form class="cf" id="cf" novalidate>
+        <h3>השאירו פרטים ואחזור אליכם</h3>
+        <div class="row2">
+          <div class="fld"><label for="f-name">שם מלא</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="fld"><label for="f-phone">טלפון</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" dir="ltr"></div>
+        </div>
+        <div class="row2">
+          <div class="fld"><label for="f-email">דוא״ל</label><input id="f-email" name="email" type="email" autocomplete="email" dir="ltr"></div>
+          <div class="fld"><label for="f-topic">במה מדובר?</label><select id="f-topic" name="topic"></select></div>
+        </div>
+        <div class="fld"><label for="f-msg">פרטים: קהל, מסגרת, תאריך</label><textarea id="f-msg" name="message"></textarea></div>
+        <input class="hp" type="text" name="botcheck" id="f-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="sends">
+          <button class="btn ink" type="submit"><svg aria-hidden="true"><use href="#i-mail"/></svg>שליחה במייל</button>
+          <a class="btn wa" id="wa-send" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>שליחה בוואטסאפ</a>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <p class="privacy">הפרטים משמשים רק כדי לחזור אליכם בנוגע לפנייה, ולא יועברו לאף גורם אחר.</p>
+      </form>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ"><svg style="color:#fff" aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<footer class="band" style="padding-block:36px">
+  <div class="wrap">
+    <span>© 2026 ד&quot;ר הדר דותן · פילוסופיה, חינוך, טכנולוגיה ומה שביניהם</span>
+    <a href="#contact">צור קשר</a>
+  </div>
+  <div class="wrap" style="display:block">
+    <details class="doc">
+      <summary>הצהרת נגישות</summary>
+      <div>
+        <p>אני רואה חשיבות בכך שהאתר יהיה נגיש לכל אדם, כולל אנשים עם מוגבלות. האתר נבנה בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג-2013, ולתקן הישראלי ת״י 5568, המבוסס על הנחיות WCAG 2.0 ברמה AA.</p>
+        <p>מה נעשה באתר: מבנה כותרות סמנטי, ניווט מלא במקלדת עם סימון פוקוס בולט, קישור לדילוג לתוכן, ניגודיות צבעים מספקת, טקסט חלופי לתמונות, טפסים עם תוויות ברורות, התאמה לכל גודל מסך ולהגדלת טקסט, וכיבוי אנימציות למי שהגדיר זאת במכשיר.</p>
+        <p>נתקלתם בבעיה? אשמח לשמוע ולתקן. רכז הנגישות: ד&quot;ר הדר דותן, בפרטי הקשר שבעמוד ״צור קשר״.</p>
+        <p>ההצהרה עודכנה בנובמבר 2026.</p>
+      </div>
+    </details>
+    <details class="doc">
+      <summary>מדיניות פרטיות</summary>
+      <div>
+        <p>האתר אינו משתמש בעוגיות מעקב ואינו אוסף מידע על הגולשים. פרטים שנשלחים בטופס יצירת הקשר (שם, טלפון, דוא״ל ותוכן הפנייה) משמשים רק כדי לחזור אליכם, נשלחים לתיבת הדואר שלי ואינם מועברים לצד שלישי. אפשר לבקש בכל עת למחוק את הפרטים.</p>
+      </div>
+    </details>
+  </div>
+</footer>
+
+<script>
+{
+/* ===== Settings: change here ===== */
+const MAIL='hadardot@gmail.com';
+const PHONE_DISPLAY='054-455-6699';
+const PHONE_INTL='972544556699';
+const WEB3FORMS_KEY=''; /* free key from web3forms.com: messages from the form arrive in your inbox */
+
+const lectures=[
+ {k:'פילוסופיה',t:'המשקפיים של השפה: לראות את העולם דרך מטפורות',img:'https://media.base44.com/images/public/67d938e1b0e0603ece941f0f/8478c3510_Picture2.png',d:'למה אנחנו לפעמים אומרים על אדם שהוא \'חמור\', אבל אף פעם לא \'זברה\'? ולמה בוויכוחים אנחנו תמיד \'נלחמים\', והזמן… תמיד בורח? בהרצאה כיפית ומלאת דוגמאות מהחיים נגלה שהשפה שלנו הרבה יותר שובבה מכפי שחשבנו. היא לא רק מתארת את העולם, אלא ממש "משחקת" לנו עם הראש. נבין כיצד מילים יומיומיות חושפות את הדרך שבה אנחנו חושבים, נצחק על הביטויים שאנחנו משתמשים בהם בלי לשים לב, ונגלה איך אפשר לראות את עצמנו ואת הסובבים אותנו קצת אחרת.'},
+ {k:'פילוסופיה',t:'מבעד למסך: מימוש עצמי בעידן הדיגיטלי',img:'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/67d938e1b0e0603ece941f0f/7344f5dd6_Gemini_Generated_Image_n40u2on40u2on40u.png',d:'ההרצאה מציגה מודל מעשי למימוש עצמי, המבוסס על עבודת הדוקטורט שלי, ומציע דרך בהירה לדייק מטרות, לקבל החלטות ולפעול בצורה מודעת יותר בחיי היומיום. זוהי הרצאה נגישה וממוקדת, המשלבת עקרונות, דוגמאות ודרכי יישום, ובסופה גם מראה כיצד ניתן להיעזר בכלים דיגיטליים ובכלי בינה מלאכותית כדי לתמוך בתהליכי מימוש עצמי.'},
+ {k:'טכנולוגיה',t:'מותר האדם מהבינה (המלאכותית)',img:'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=900&auto=format&fit=crop',d:'הרצאה על העבר, ההווה והעתיד של הבינה המלאכותית, ועל האופן שבו היא משנה את שוק העבודה, את החינוך ואת העולם שבו אנו חיים. לצד האפשרויות והאתגרים שהיא מציבה, נבחן שאלה אנושית מאוד: מה מייחד אותנו, ואיך נשמר את הייחודיות שלנו בעידן שבו מכונות מסוגלות לעשות יותר ויותר?'},
+ {k:'פילוסופיה',t:'בזכות הבטלה',img:'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/67d938e1b0e0603ece941f0f/509600433_Gemini_Generated_Image_4aq33p4aq33p4aq3.png',d:'הרצאה מרגיעה ומחכימה על הפילוסופיה של הבטלה, שמזכירה לנו כמה חשוב לעצור, להביט, לשהות ולהנות ולמה הבטלה (אי עשייה) היא מעלה לאדם ולחברה.'},
+ {k:'חינוך',t:'חינוך להגשמה עצמית',img:'https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=900&auto=format&fit=crop',d:'הרצאה יישומית על מרכיבי ההיכרות העצמית ועל האופן בו אפשר לסייע לילדים.ות לעבור תהליך של היכרות עצמית כדי שיוכלו להגשים את עצמם.ן בעולם.'},
+ {k:'חינוך',t:'לחשוב חינוך',img:'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=900&auto=format&fit=crop',d:'הרצאה מעוררת חשיבה על מטרות החינוך וכיצד אנחנו כהורים צריכים לחשוב בצורה מסודרת על תפיסות החינוך שלנו.'},
+ {k:'פילוסופיה',t:'חינוך לנשגב',img:'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=900&auto=format&fit=crop',d:'הצורך בפיתוח המטרה החינוכית של חשיפה לנשגב, לחוויות עוצמתיות וחד פעמיות המאפשרות לנו לחוות את עצמינו מול האינסופיות, בתחושת התפעמות ויראה דרך מפגשים עם הטבע, והאמנות ולהכיר ולהעריך את החוויה.'},
+ {k:'חינוך',t:'חינוך לאכפתיות ודאגה',img:'https://images.unsplash.com/photo-1573497620053-ea5300f94f21?q=80&w=900&auto=format&fit=crop',d:'פיתוח אכפתיות ודאגה בתהליך ההתפתחות החינוכי בהתאם לתפיסה של פרופ\' נל נודינגס.'}
+];
+const workshops=[
+ {k:'טכנולוגיה',t:'vibe coding',img:'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80',d:'סדנה יישומית לילדים ומבוגרים - פיתוח משחקים, אפליקציות ואתרים ללא ידע בתכנות'},
+ {k:'טכנולוגיה',t:'יצירת סרטוני הדרכה בעזרת AI',img:'https://media.base44.com/images/public/67d938e1b0e0603ece941f0f/9c0217ca0_generated_image.png',d:'בסדנה נלמד איך ניתן ליצור סרטוני הדרכה איכותיים בעזרת AI, ללא צורך בידע קודם ובציוד מיוחד. בסוף הסדנה תצאו עם סרטון הדרכה איכותי שתוכלו להשתמש בו.'},
+ {k:'חינוך',t:'למידה משמעותית בעידן הבינה המלאכותית',img:'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80',d:'איך לפתח למידה משמעותית בעידן הבינה המלאכותית ומה תפקיד המורה במציאות זו'},
+ {k:'פילוסופיה',t:'מימוש עצמי',img:'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=800&q=80',d:'סדנת המשך להרצאה- מימוש עצמי בעידן הדיגיטלי.'},
+ {k:'חינוך',t:'שיתופיות בלמידה',img:'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80',d:'יתרונות הלמידה השיתופית ודרכים לפיתוח והערכה של למידה שיתופית'},
+ {k:'חינוך',t:'לעלות במדרגות החשיבה',img:'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800&q=80',d:'אסטרטגיות לפיתוח וקידום מיומנויות חשיבה מסדר גבוה'}
+];
+/* Links and materials. To add a Facebook post: {kind:'פוסטים',t:'...',d:'...',url:'...',img:''} at the top */
+const resources=[
+ {kind:'מאמרים',t:'ג\'ון דיואי, מר שמלו ו-AI נכנסים לכיתה',d:'מה מלמד אותנו מבחן המרשמלו על יצירת למידה משמעותית בהווה, וכיצד בינה מלאכותית יכולה להעצים אותה.',url:'https://www.edunow.org.il/article/4714',img:'https://edunow.org.il/download/DataPictures/Image_4925/Img_4925_Z.jpeg'},
+ {kind:'מאמרים',t:'האם הקלות בבגרות באמת עוזרות לתלמידים?',d:'בחינת ההשלכות ארוכות הטווח של הקלות בבחינות הבגרות על פערי הידע וההתמודדות העתידית של התלמידים.',url:'https://www.edunow.org.il/article/4755',img:'https://edunow.org.il/download/DataPictures/Image_5007/Img_5007_Z.jpeg'},
+ {kind:'מאמרים',t:'ומי אמור לשלם על הקפה של המורים?',d:'טור דעה נוקב על תרבות העבודה במערכת החינוך והיחס לאנשי החינוך, דרך הסיפור של פינת הקפה בחדר המורים.',url:'https://www.edunow.org.il/article/4793',img:'https://edunow.org.il/download/DataPictures/Image_5112/Img_5112_Z.jpeg'},
+ {kind:'מאמרים',t:'האם המורים עומדים להיכחד כמו מחלקי הקרח?',d:'על תפקיד המורה בעידן הבינה המלאכותית והצורך להגדירו מחדש לפני שהטכנולוגיה תעשה זאת במקומנו.',url:'https://www.edunow.org.il/article/4770',img:'https://edunow.org.il/download/DataPictures/Image_5052/Img_5052_Z.jpeg'},
+ {kind:'סרטונים',t:'סרטון על קורס טכנולוגיות בחינוך',d:'סרטון המתאר את הקורס טכנולוגיות דיגיטליות במערכות הדרכה ולמידה',url:'https://www.youtube.com/watch?v=QkUcTcKZX5Y',img:'https://i.ytimg.com/vi/QkUcTcKZX5Y/hqdefault.jpg'},
+ {kind:'מאמרים',t:'מה סוקרטס היה מלמד את ChatGPT?',d:'מאמר שכתבתי יחד עם ד"ר דורון זהר',url:'https://www.edunow.org.il/article/4632',img:'https://edunow.org.il/download/DataPictures/Image_4737/Img_4737_B.jpeg'},
+ {kind:'מאמרים',t:'אל תוותרו על הניצוץ',d:'מאמר שכתבתי יחד עם ד"ר דורון זהר',url:'https://www.edunow.org.il/article/4633',img:'https://edunow.org.il/download/DataPictures/Image_4764/Img_4764_B.jpeg'},
+ {kind:'סרטונים',t:'האם אפשר לעשות חינוך אחר',d:'אירוח בתוכנית "שיח אחר" עם רונה אביב ברדיו "מהות החיים"',url:'https://www.youtube.com/watch?v=iQBhopumBGw',img:'https://i.ytimg.com/vi/iQBhopumBGw/hqdefault.jpg'},
+ {kind:'פודקאסטים',t:'פודקאסט על חינוך לנשגב ומימוש עצמי',d:'פודקאסט עם אור דניאל על חינוך לנשגב ומימוש עצמי',url:'https://www.youtube.com/watch?v=wWjQH1jlfog',img:'https://i.ytimg.com/vi/wWjQH1jlfog/hqdefault.jpg'},
+ {kind:'ספרים',t:'דוקטורט מלא',d:'עבודת הדוקטורט שלי - פיתוח אוטונומיה אישיותית בסביבת הרשת השיתופית',url:'https://drive.google.com/file/d/1BNE9M9q87oWv1u8WpF2FrAb2H4pZdJuU/view?usp=sharing',img:''}
+];
+const KINDS=['מאמרים','סרטונים','פודקאסטים','ספרים','פוסטים'];
+const TOPICS=['פילוסופיה','חינוך','טכנולוגיה'];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const waLink=txt=>'https://wa.me/'+PHONE_INTL+(txt?'?text='+encodeURIComponent(txt):'');
+const img=(src,alt)=>src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`:'';
+const chips=(el,list,cur,dot)=>{el.innerHTML=['הכל',...list].map(k=>`<button type="button" class="chip${dot&&k!=='הכל'?' t-'+esc(k):''}" data-k="${esc(k)}" aria-pressed="${k===cur}">${dot&&k!=='הכל'?'<span class="dot" aria-hidden="true"></span>':''}${esc(k)}</button>`).join('')};
+const state={lec:'הכל',ws:'הכל',res:'הכל'};
+const card=(x,type)=>`<article class="card t-${esc(x.k)}"><div class="media">${img(x.img)}<span class="badge"><span class="dot" aria-hidden="true"></span>${esc(x.k)}</span>${type==='ws'?'<span class="badge time">שעה וחצי-שעתיים</span>':''}</div><div class="body"><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><a class="btn" href="#contact" data-book="${esc((type==='ws'?'סדנה: ':'הרצאה: ')+x.t)}">${type==='ws'?'להזמנת סדנה':'להזמנת הרצאה'}<span class="vh"> – ${esc(x.t)}</span></a></div></article>`;
+const resCard=r=>`<article class="card"><div class="media" style="--tc:#2234c9">${img(r.img)}<span class="badge">${esc(r.kind)}</span></div><div class="body"><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">פתח קישור<span class="vh"> – ${esc(r.t)} (נפתח בחלון חדש)</span></a></div></article>`;
+const render=()=>{
+  chips($('lec-f'),TOPICS,state.lec,1);$('lec-g').innerHTML=lectures.filter(x=>state.lec==='הכל'||x.k===state.lec).map(x=>card(x,'lec')).join('');
+  const wk=TOPICS.filter(k=>workshops.some(w=>w.k===k));
+  chips($('ws-f'),wk,state.ws,1);$('ws-g').innerHTML=workshops.filter(x=>state.ws==='הכל'||x.k===state.ws).map(x=>card(x,'ws')).join('');
+  const kinds=KINDS.filter(k=>resources.some(r=>r.kind===k));
+  chips($('res-f'),kinds,state.res,0);$('res-g').innerHTML=resources.filter(r=>state.res==='הכל'||r.kind===state.res).map(resCard).join('');
+};
+render();
+[['lec-f','lec'],['ws-f','ws'],['res-f','res']].forEach(([id,key])=>$(id).addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;state[key]=b.dataset.k;render();$(id).querySelector(`[data-k="${CSS.escape(state[key])}"]`)?.focus()}));
+/* contact ways */
+$('ways').innerHTML=[
+ {h:'mailto:'+MAIL,ic:'i-mail',bg:'#ff6a4d',fg:'#fff',l:'דוא״ל',v:MAIL},
+ {h:'tel:+'+PHONE_INTL,ic:'i-phone',bg:'#35c6d6',fg:'#151a4f',l:'טלפון',v:PHONE_DISPLAY},
+ {h:waLink('שלום הדר, אשמח לפרטים על הרצאה או סדנה'),ic:'i-wa',bg:'#1faa59',fg:'#fff',l:'וואטסאפ',v:PHONE_DISPLAY,nw:1}
+].map(w=>`<a class="way" href="${esc(w.h)}"${w.nw?' target="_blank" rel="noopener"':''}><span class="ic" style="background:${w.bg};color:${w.fg}"><svg aria-hidden="true"><use href="#${w.ic}"/></svg></span><span><b>${esc(w.l)}</b><span class="v">${esc(w.v)}</span></span></a>`).join('');
+$('fab').href=waLink('שלום הדר, אשמח לפרטים על הרצאה או סדנה');
+/* form */
+const sel=$('f-topic');
+sel.innerHTML=['שאלה כללית',...lectures.map(l=>'הרצאה: '+l.t),...workshops.map(w=>'סדנה: '+w.t),'אחר'].map(o=>`<option>${esc(o)}</option>`).join('');
+const fields=()=>({name:$('f-name').value.trim(),phone:$('f-phone').value.trim(),email:$('f-email').value.trim(),topic:sel.value,message:$('f-msg').value.trim()});
+const waText=()=>{const f=fields();return ['שלום הדר,','נושא: '+f.topic,f.name&&'שם: '+f.name,f.phone&&'טלפון: '+f.phone,f.email&&'דוא״ל: '+f.email,f.message].filter(Boolean).join('\n')};
+const updWa=()=>{$('wa-send').href=waLink(waText())};
+$('cf').addEventListener('input',updWa);sel.addEventListener('change',updWa);updWa();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;sel.value=b.dataset.book;updWa();setTimeout(()=>$('f-name').focus({preventScroll:true}),400)});
+const st=$('status');
+$('cf').addEventListener('submit',async e=>{
+  e.preventDefault();const f=fields();st.className='status';
+  if(!f.name){st.className='status err';st.textContent='נא למלא שם.';$('f-name').focus();return}
+  if(!f.phone&&!f.email){st.className='status err';st.textContent='נא למלא טלפון או דוא״ל כדי שאוכל לחזור אליכם.';$('f-phone').focus();return}
+  if($('f-hp').value)return;
+  if(!WEB3FORMS_KEY){st.className='status err';st.textContent='שליחה אוטומטית במייל תופעל כשהאתר יעלה לאוויר. בינתיים אפשר לשלוח בוואטסאפ.';return}
+  st.textContent='שולח…';
+  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'פנייה מהאתר: '+f.topic,from_name:'אתר hadardot.com',...f})});const j=await r.json();
+    if(j.success){st.className='status ok';st.textContent='תודה! הפנייה נשלחה, ואחזור אליכם בהקדם.';e.target.reset();updWa()}else throw 0}
+  catch(_){st.className='status err';st.textContent='השליחה לא הצליחה. אפשר לשלוח בוואטסאפ או במייל ישירות.'}
+});
+/* venn */
+document.querySelectorAll('#venn a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();state.lec=a.dataset.topic;render();$('lectures').scrollIntoView();$('lec-f').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}));
+/* views */
+const route=()=>{const h=location.hash.slice(1);if(h){const t=$(h);if(t)t.scrollIntoView()}};
+window.addEventListener('hashchange',route);route();
+requestAnimationFrame(()=>requestAnimationFrame(()=>$('venn').classList.remove('pre')));
+}
+</script>
+</body>
+</html>
