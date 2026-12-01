@@ -16,16 +16,16 @@
    TYPE Rubik display + Heebo text
    LAYOUT laptop: text right, Venn left on the indigo stage; phone: name, Venn, buttons */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0e1240);--ink:light-dark(#151a4f,#eef0ff);--soft:light-dark(#4b5080,#c3c7ee);
+--bg:light-dark(#ffffff,#080a26);--ink:light-dark(#151a4f,#eef0ff);--soft:light-dark(#4b5080,#c3c7ee);
 --stage:#161b52;--stage2:#0f1342;--sun:#ffd23f;--phil:#ff6a4d;--edu:#ffc93c;--tech:#35c6d6;--wa:#1faa59;
---card:light-dark(#ffffff,#171c55);--line:light-dark(#e3e5f6,#2b3075);--tint:light-dark(#f3f4fd,#121649)}
+--card:light-dark(#ffffff,#171c55);--line:light-dark(#e3e5f6,#2b3075);--tint:light-dark(#f3f4fd,#0c0f33)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Heebo,Arial,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{font-family:Rubik,Heebo,sans-serif;font-weight:700;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1,h2,h3,h4{font-family:Rubik,Heebo,sans-serif;font-weight:700;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
 h2{font-size:clamp(34px,4.6vw,52px)}
 h3{font-size:21px;line-height:1.2}
 p{margin:0}
@@ -92,9 +92,9 @@ header{position:sticky;top:0;z-index:20;background:var(--stage2);color:#fff}
 .ws .sec-head p{color:#d7dbff}
 .ws .chip{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
 .ws .chip[aria-pressed=true]{background:#fff;color:#151a4f;border-color:#fff}
-.ws .card{background:#fff;color:#151a4f;border-color:transparent}
-.ws .card .body p{color:#4b5080}
-.ws .card .body .btn{background:#151a4f;color:#fff}
+.ws .card{background:light-dark(#fff,#1f2566);color:light-dark(#151a4f,#eef0ff);border-color:transparent}
+.ws .card .body p{color:light-dark(#4b5080,#c3c7ee)}
+.ws .card .body .btn{background:light-dark(#151a4f,#fff);color:light-dark(#fff,#151a4f)}
 .note{margin-top:22px;font-weight:700;display:flex;align-items:center;gap:10px}
 .res .card .body .btn{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .kind{font-size:14px;font-weight:700;color:var(--soft)}
@@ -104,12 +104,14 @@ header{position:sticky;top:0;z-index:20;background:var(--stage2);color:#fff}
 .credit{font-size:14px;color:var(--soft);margin-top:10px}
 .about .txt p{font-size:18px}
 .about .txt p+p{margin-top:16px}
-.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
 .area{border-radius:18px;padding:18px;background:color-mix(in srgb,var(--tc) 22%,var(--bg))}
-.area h3{display:flex;align-items:center;gap:8px}
+.area h4{display:flex;align-items:center;gap:8px;font-size:21px;line-height:1.2}
+.about .txt h2{margin-bottom:20px}
+.about .txt h3{margin-top:30px;font-size:24px}
 .area p{font-size:15px;margin-top:6px}
 .news{background:var(--tint)}
-.nbox{border-top:6px solid var(--phil);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,48px);position:relative;overflow:hidden}
+.nbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--phil);border-radius:28px;padding:clamp(22px,4vw,48px);position:relative;overflow:hidden}
 .nbox p.lead{color:var(--soft);margin-top:12px}
 .nform{display:grid;gap:12px;position:relative}
 .nrow{display:flex;flex-wrap:wrap;gap:10px}
@@ -211,14 +213,14 @@ details.doc div p{margin-top:8px}
         <p class="credit">צילום: רונן קרם</p>
       </div>
       <div class="txt">
-        <h2 id="h-about" style="margin-bottom:20px">מי אני</h2>
+        <h2 id="h-about">מי אני</h2>
         <p>אני ד&quot;ר הדר דותן, חוקר ומרצה בתחומי הפילוסופיה, החינוך והטכנולוגיה, וחבר בסגל ההוראה של המחלקה לחינוך ופסיכולוגיה באוניברסיטה הפתוחה. בעבודתי אני מתמקד בקשרים שבין התחומים האלה, ובמיוחד באופן שבו טכנולוגיה משפיעה על תהליכי למידה וחינוך.</p>
         <p>לצד העבודה האקדמית אני מלמד בהתנדבות בבית הספר הדמוקרטי &quot;דרור&quot; בבית חשמונאי, וכך פוגש את החינוך גם מתוך הכיתה. אני מאמין שידע הוא משאב שיש לחלוק ולהנגיש, ולכן אני מקדיש חלק ניכר מזמני להרצאות וסדנאות בפני קהלים מגוונים.</p>
-        <h3 style="margin-top:30px;font-size:24px">תחומי התמחות</h3>
-        <div class="areas" style="margin-top:14px">
-          <div class="area t-פילוסופיה"><h3><span class="dot" aria-hidden="true"></span>פילוסופיה</h3><p>פילוסופיה של החינוך, פילוסופיה של הטכנולוגיה ופילוסופיה של המוסר.</p></div>
-          <div class="area t-חינוך"><h3><span class="dot" aria-hidden="true"></span>חינוך</h3><p>תיאוריות למידה, חדשנות פדגוגית, חינוך ביקורתי ופילוסופיה של החינוך.</p></div>
-          <div class="area t-טכנולוגיה"><h3><span class="dot" aria-hidden="true"></span>טכנולוגיה</h3><p>אתיקה של טכנולוגיה, בינה מלאכותית בחינוך, והשפעות חברתיות של טכנולוגיות חדשות.</p></div>
+        <h3>תחומי התמחות</h3>
+        <div class="areas">
+          <div class="area t-פילוסופיה"><h4><span class="dot" aria-hidden="true"></span>פילוסופיה</h4><p>פילוסופיה של החינוך, פילוסופיה של הטכנולוגיה ופילוסופיה של המוסר.</p></div>
+          <div class="area t-חינוך"><h4><span class="dot" aria-hidden="true"></span>חינוך</h4><p>תיאוריות למידה, חדשנות פדגוגית, חינוך ביקורתי ופילוסופיה של החינוך.</p></div>
+          <div class="area t-טכנולוגיה"><h4><span class="dot" aria-hidden="true"></span>טכנולוגיה</h4><p>אתיקה של טכנולוגיה, בינה מלאכותית בחינוך, והשפעות חברתיות של טכנולוגיות חדשות.</p></div>
         </div>
       </div>
     </div>
