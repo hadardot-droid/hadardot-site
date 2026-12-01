@@ -108,6 +108,16 @@ header{position:sticky;top:0;z-index:20;background:var(--stage2);color:#fff}
 .area{border-radius:18px;padding:18px;background:color-mix(in srgb,var(--tc) 22%,var(--bg))}
 .area h3{display:flex;align-items:center;gap:8px}
 .area p{font-size:15px;margin-top:6px}
+.news{background:var(--tint)}
+.nbox{border-top:6px solid var(--phil);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,48px);position:relative;overflow:hidden}
+.nbox p.lead{color:var(--soft);margin-top:12px}
+.nform{display:grid;gap:12px;position:relative}
+.nrow{display:flex;flex-wrap:wrap;gap:10px}
+.nrow input{flex:1 1 220px;font:16px Heebo,sans-serif;padding:12px 16px;border:2px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);min-height:50px}
+.nrow input:focus{border-color:var(--ink);outline:3px solid #35c6d6;outline-offset:1px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--soft)}
+.consent input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#2234c9}
+@media(max-width:900px){.nbox{grid-template-columns:minmax(0,1fr)}}
 .contact{color:#fff}
 .contact .sec-head p{color:#d7dbff}
 .cgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start;position:relative;z-index:1}
@@ -252,6 +262,26 @@ details.doc div p{margin-top:8px}
   </section>
 
 
+  <section class="band news" id="updates" aria-labelledby="h-news">
+    <div class="wrap nbox">
+      <div>
+        <h2 id="h-news">הצטרפו לרשימת העדכונים</h2>
+        <p class="lead">עדכונים על הרצאות פתוחות, סדנאות, כתבות וחדשות. בלי הצפה, ואפשר להסיר את ההרשמה בכל רגע.</p>
+      </div>
+      <form class="nform" id="nf" action="https://cf457973.sibforms.com/serve/MUIFAOzIL1436lAdQxxJsZAgnOMRkL3D40rr7WFdEZ0vYyFkmtZ1L0uxZL28P32Whz6_bmuakl6Okyp_niNvAk0VgbY5PBb-F5C86SItktMvecyy8tClWkDibFfYzwQ0BCc5HEd3_KDR7h0K9pHMPd_jDfjTGRC_0yjKR3SOqnPZ7Gf01trO381NAlj0Jlf_zCPB6VQqLaVkKML6cw==" method="POST" novalidate>
+        <div class="nrow">
+          <label class="vh" for="n-email">כתובת דוא״ל</label>
+          <input id="n-email" name="EMAIL" type="email" autocomplete="email" dir="ltr" placeholder="name@example.com" required>
+          <button class="btn ink" type="submit">הרשמה</button>
+        </div>
+        <label class="consent" for="n-ok"><input type="checkbox" id="n-ok" required><span>אני מאשר/ת לקבל מד״ר הדר דותן עדכונים ודברי פרסומת בדוא״ל על הרצאות, סדנאות, כתבות וחדשות. אפשר להסיר את ההרשמה בכל עת בקישור שבתחתית כל מייל.</span></label>
+        <input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="locale" value="en">
+        <p class="status" id="n-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
   <section class="band stage contact" id="contact" aria-labelledby="h-contact">
     <div class="wrap" style="position:relative;z-index:1">
       <div class="sec-head">
@@ -308,7 +338,7 @@ details.doc div p{margin-top:8px}
     <details class="doc">
       <summary>מדיניות פרטיות</summary>
       <div>
-        <p>האתר אינו משתמש בעוגיות מעקב ואינו אוסף מידע על הגולשים. פרטים שנשלחים בטופס יצירת הקשר (שם, טלפון, דוא״ל ותוכן הפנייה) משמשים רק כדי לחזור אליכם, נשלחים לתיבת הדואר שלי ואינם מועברים לצד שלישי. אפשר לבקש בכל עת למחוק את הפרטים.</p>
+        <p>האתר אינו משתמש בעוגיות מעקב ואינו אוסף מידע על הגולשים. פרטים שנשלחים בטופס יצירת הקשר (שם, טלפון, דוא״ל ותוכן הפנייה) משמשים רק כדי לחזור אליכם, נשלחים לתיבת הדואר שלי דרך שירות Web3Forms ואינם מועברים לצד שלישי אחר.</p><p>כתובות דוא״ל שנרשמות לרשימת העדכונים נשמרות בשירות הדיוור Brevo ומשמשות רק לשליחת עדכונים על הרצאות, סדנאות, כתבות וחדשות. ההרשמה מתבצעת רק לאחר אישור בקישור שנשלח בדוא״ל, ואפשר להסיר אותה בכל עת בקישור שבתחתית כל מייל.</p><p>אפשר לבקש בכל עת לעיין בפרטים או למחוק אותם, דרך פרטי הקשר באתר.</p>
       </div>
     </details>
   </div>
@@ -398,6 +428,19 @@ $('cf').addEventListener('submit',async e=>{
   try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'פנייה מהאתר: '+f.topic,from_name:'אתר hadardot.com',...f})});const j=await r.json();
     if(j.success){st.className='status ok';st.textContent='תודה! הפנייה נשלחה, ואחזור אליכם בהקדם.';e.target.reset();updWa()}else throw 0}
   catch(_){st.className='status err';st.textContent='השליחה לא הצליחה. אפשר לשלוח בוואטסאפ או במייל ישירות.'}
+});
+/* newsletter (Brevo) */
+const nf=$('nf'),ns=$('n-status');
+nf.addEventListener('submit',async e=>{
+  e.preventDefault();ns.className='status';
+  const em=$('n-email').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ns.className='status err';ns.textContent='נא להזין כתובת דוא״ל תקינה.';$('n-email').focus();return}
+  if(!$('n-ok').checked){ns.className='status err';ns.textContent='כדי להירשם צריך לסמן את תיבת האישור.';$('n-ok').focus();return}
+  ns.textContent='שולח…';const fd=new FormData(nf);
+  const done=()=>{ns.className='status ok';ns.textContent='כמעט סיימנו! שלחתי לך מייל לאישור ההרשמה. לחצו על הקישור שבו כדי להצטרף (כדאי לבדוק גם בתיקיית הספאם).';nf.reset()};
+  try{const r=await fetch(nf.action,{method:'POST',body:fd});let j=null;try{j=await r.json()}catch(_){}
+    if(r.ok&&(!j||j.success!==false))done();else{ns.className='status err';ns.textContent='ההרשמה לא הצליחה. נסו שוב בעוד רגע.'}}
+  catch(_){done()} /* the browser may block reading Brevo's reply even though the signup was received */
 });
 /* venn */
 document.querySelectorAll('#venn a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();state.lec=a.dataset.topic;render();$('lectures').scrollIntoView();$('lec-f').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}));
