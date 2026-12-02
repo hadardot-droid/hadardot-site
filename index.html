@@ -97,6 +97,7 @@ header{position:sticky;top:0;z-index:20;background:var(--stage2);color:#fff}
 .ws .card{background:light-dark(#fff,#1f2566);color:light-dark(#151a4f,#eef0ff);border-color:transparent}
 .ws .card .body p{color:light-dark(#4b5080,#c3c7ee)}
 .ws .card .body .btn{background:light-dark(#151a4f,#fff);color:light-dark(#fff,#151a4f)}
+.more{display:flex;justify-content:center;margin-top:26px}.more .chip{font-weight:700}.ws .more .chip{background:transparent;border-color:#fff;color:#fff}
 .note{margin-top:22px;font-weight:700;display:flex;align-items:center;gap:10px}
 .res .card .body .btn{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .kind{font-size:14px;font-weight:700;color:var(--soft)}
@@ -107,6 +108,7 @@ header{position:sticky;top:0;z-index:20;background:var(--stage2);color:#fff}
 .about .txt p{font-size:18px}
 .about .txt p+p{margin-top:16px}
 .areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+@media(min-width:901px) and (max-width:1180px){.areas{grid-template-columns:minmax(0,1fr)}}
 .area{border-radius:18px;padding:18px;background:color-mix(in srgb,var(--tc) 22%,var(--bg))}
 .area h4{display:flex;align-items:center;gap:8px;font-size:21px;line-height:1.2}
 .about .txt h2{margin-bottom:20px}
@@ -161,7 +163,7 @@ details.doc div p{margin-top:8px}
 .fab svg{width:32px;height:32px}
 .back{margin-bottom:26px}
 @media(max-width:900px){.hero,.cgrid,.about{grid-template-columns:minmax(0,1fr)}.hero .pic{max-width:520px;margin-inline:auto;width:100%}.portrait{max-width:380px}}
-@media(max-width:600px){html{scroll-padding-top:100px}.nav{padding-block:6px;gap:0 12px}.logo{font-size:20px}.logo .dom{display:none}.nav .btn{min-height:40px;padding:4px 14px;font-size:15px}.nav ul{order:3;width:calc(100% + 2*max(5vw,16px));margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 16px}.nav ul a{font-size:15px;white-space:nowrap;padding-block:6px}.areas,.row2{grid-template-columns:minmax(0,1fr)}body{font-size:16px}.lead,.sec-head p,.about .txt p{font-size:17px}.fab{width:54px;height:54px}}
+@media(max-width:600px){html{scroll-padding-top:100px}.nav{padding-block:6px;gap:0 12px}.logo{font-size:20px}.logo .dom{display:none}.nav .btn{min-height:40px;padding:4px 14px;font-size:15px}.nav ul{order:3;width:calc(100% + 2*max(5vw,16px));margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0 16px}.nav ul a{font-size:15px;white-space:nowrap;padding-block:9px}.areas,.row2{grid-template-columns:minmax(0,1fr)}body{font-size:16px}.lead,.sec-head p,.about .txt p{font-size:17px}.fab{width:54px;height:54px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.venn .c,.media img,.btn{transition:none}.pre .c1,.pre .c2,.pre .c3{transform:none}}
 </style>
 </head>
@@ -243,6 +245,7 @@ details.doc div p{margin-top:8px}
         <div class="filters" role="group" aria-label="סינון הרצאות לפי תחום" id="lec-f"></div>
       </div>
       <div class="grid" id="lec-g"></div>
+      <div class="more" id="lec-m"></div>
     </div>
   </section>
 
@@ -256,6 +259,7 @@ details.doc div p{margin-top:8px}
         <div class="filters" role="group" aria-label="סינון סדנאות לפי תחום" id="ws-f"></div>
       </div>
       <div class="grid" id="ws-g"></div>
+      <div class="more" id="ws-m"></div>
       <p class="note">כל הסדנאות ניתנות להתאמה למפגשים פרונטליים או למפגשי זום</p>
     </div>
   </section>
@@ -270,6 +274,7 @@ details.doc div p{margin-top:8px}
         <div class="filters" role="group" aria-label="סינון לפי סוג" id="res-f"></div>
       </div>
       <div class="grid" id="res-g"></div>
+      <div class="more" id="res-m"></div>
     </div>
   </section>
 
@@ -287,7 +292,7 @@ details.doc div p{margin-top:8px}
           <input id="n-email" name="EMAIL" type="email" autocomplete="email" dir="ltr" placeholder="name@example.com" required>
           <button class="btn ink" type="submit">הרשמה</button>
         </div>
-        <label class="consent" for="n-ok"><input type="checkbox" id="n-ok" required><span>אני מאשר/ת לקבל מד״ר הדר דותן עדכונים ודברי פרסומת בדוא״ל על הרצאות, סדנאות, כתבות וחדשות. אפשר להסיר את ההרשמה בכל עת בקישור שבתחתית כל מייל.</span></label>
+        <label class="consent" for="n-ok"><input type="checkbox" id="n-ok" required><span>אני מאשר/ת לקבל מד&quot;ר הדר דותן עדכונים ודברי פרסומת בדוא״ל על הרצאות, סדנאות, כתבות וחדשות. אפשר להסיר את ההרשמה בכל עת בקישור שבתחתית כל מייל.</span></label>
         <input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="locale" value="en">
         <p class="status" id="n-status" role="status" aria-live="polite"></p>
@@ -309,13 +314,13 @@ details.doc div p{margin-top:8px}
       <form class="cf" id="cf" novalidate>
         <h3>השאירו פרטים ואחזור אליכם</h3>
         <p class="chosen" id="f-chosen" hidden></p>
-        <p class="req">שדות עם * הם חובה. צריך למלא טלפון או דוא״ל, לפחות אחד מהם.</p>
+        <p class="req">שדות עם * הם חובה. טלפון ודוא״ל: מספיק למלא אחד מהם.</p>
         <div class="row2">
           <div class="fld"><label for="f-name">שם מלא *</label><input id="f-name" name="name" autocomplete="name" required></div>
-          <div class="fld"><label for="f-phone">טלפון *</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" dir="ltr"></div>
+          <div class="fld"><label for="f-phone">טלפון</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" dir="ltr"></div>
         </div>
         <div class="row2">
-          <div class="fld"><label for="f-email">דוא״ל *</label><input id="f-email" name="email" type="email" autocomplete="email" dir="ltr"></div>
+          <div class="fld"><label for="f-email">דוא״ל</label><input id="f-email" name="email" type="email" autocomplete="email" dir="ltr"></div>
           <div class="fld"><label for="f-topic">במה מדובר?</label><select id="f-topic" name="topic"></select></div>
         </div>
         <div class="fld"><label for="f-msg">פרטים: קהל, מסגרת, תאריך</label><textarea id="f-msg" name="message"></textarea></div>
@@ -406,18 +411,22 @@ const $=id=>document.getElementById(id);
 const waLink=txt=>'https://wa.me/'+PHONE_INTL+(txt?'?text='+encodeURIComponent(txt):'');
 const img=(src,alt)=>src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`:'';
 const chips=(el,list,cur,dot)=>{el.innerHTML=['הכל',...list].map(k=>`<button type="button" class="chip${dot&&k!=='הכל'?' t-'+esc(k):''}" data-k="${esc(k)}" aria-pressed="${k===cur}">${dot&&k!=='הכל'?'<span class="dot" aria-hidden="true"></span>':''}${esc(k)}</button>`).join('')};
-const state={lec:'הכל',ws:'הכל',res:'הכל'};
+const state={lec:'הכל',ws:'הכל',res:'הכל'},open={lec:0,ws:0,res:0};
+const LIMIT=()=>matchMedia('(max-width:700px)').matches?3:6;
+const MORE={lec:'הרצאות',ws:'סדנאות',res:'פריטים'};
+const show=(key,items,fn)=>{const all=open[key]||items.length<=LIMIT()+1;$(key+'-g').innerHTML=(all?items:items.slice(0,LIMIT())).map(fn).join('');$(key+'-m').innerHTML=all?'':`<button type="button" class="chip" data-more="${key}" aria-controls="${key}-g">להצגת כל ה${MORE[key]} (${items.length})</button>`};
 const card=(x,type)=>`<article class="card t-${esc(x.k)}"><div class="media">${img(x.img)}<span class="badge"><span class="dot" aria-hidden="true"></span>${esc(x.k)}</span></div><div class="body"><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><a class="btn" href="#cf" data-book="${esc((type==='ws'?'סדנה: ':'הרצאה: ')+x.t)}">${type==='ws'?'להזמנת סדנה':'להזמנת הרצאה'}<span class="vh"> – ${esc(x.t)}</span></a></div></article>`;
 const resCard=r=>`<article class="card"><div class="media" style="--tc:#2234c9">${img(r.img)}<span class="badge">${esc(r.kind)}</span></div><div class="body"><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(ACTION[r.kind]||'לפתיחת הקישור')}<span class="vh"> – ${esc(r.t)} (נפתח בחלון חדש)</span></a></div></article>`;
 const render=()=>{
-  chips($('lec-f'),TOPICS,state.lec,1);$('lec-g').innerHTML=lectures.filter(x=>state.lec==='הכל'||x.k===state.lec).map(x=>card(x,'lec')).join('');
+  chips($('lec-f'),TOPICS,state.lec,1);show('lec',lectures.filter(x=>state.lec==='הכל'||x.k===state.lec),x=>card(x,'lec'));
   const wk=TOPICS.filter(k=>workshops.some(w=>w.k===k));
-  chips($('ws-f'),wk,state.ws,1);$('ws-g').innerHTML=workshops.filter(x=>state.ws==='הכל'||x.k===state.ws).map(x=>card(x,'ws')).join('');
+  chips($('ws-f'),wk,state.ws,1);show('ws',workshops.filter(x=>state.ws==='הכל'||x.k===state.ws),x=>card(x,'ws'));
   const kinds=KINDS.filter(k=>resources.some(r=>r.kind===k));
-  chips($('res-f'),kinds,state.res,0);$('res-g').innerHTML=resources.filter(r=>state.res==='הכל'||r.kind===state.res).map(resCard).join('');
+  chips($('res-f'),kinds,state.res,0);show('res',resources.filter(r=>state.res==='הכל'||r.kind===state.res),resCard);
 };
 render();
 [['lec-f','lec'],['ws-f','ws'],['res-f','res']].forEach(([id,key])=>$(id).addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;state[key]=b.dataset.k;render();$(id).querySelector(`[data-k="${CSS.escape(state[key])}"]`)?.focus()}));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-more]');if(!b)return;const k=b.dataset.more,n=LIMIT();open[k]=1;render();$(k+'-g').querySelectorAll('.card')[n]?.querySelector('a')?.focus()});
 /* contact ways */
 $('ways').innerHTML=[
  {h:'mailto:'+MAIL,ic:'i-mail',bg:'#ff6a4d',fg:'#fff',l:'דוא״ל',v:MAIL},
